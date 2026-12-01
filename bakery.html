@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hearth &amp; Crumb Bakery</title>
+<style>
+:root{--bg:#fbf7f0;--fg:#3b2a20;--mu:#7a6657;--line:#e3d6c4;--ac:#a4552b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1612;--fg:#f3e8da;--mu:#b8a592;--line:#3a2d24;--ac:#e08a58}}
+:root[data-theme=dark]{--bg:#1d1612;--fg:#f3e8da;--mu:#b8a592;--line:#3a2d24;--ac:#e08a58}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.7 system-ui,sans-serif}
+.w{max-width:44rem;margin:0 auto;padding:0 1.2rem}
+nav{display:flex;justify-content:space-between;padding:1.2rem 0;border-bottom:1px solid var(--line)}nav b{font-family:Georgia,serif;font-size:1.2rem}
+nav a{color:var(--mu);text-decoration:none;margin-left:1.2rem}nav a:hover{color:var(--ac)}a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.h{padding:4.5rem 0 3.5rem;text-align:center}.h h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.4rem,8vw,4rem);line-height:1.1;margin:0 0 1rem}
+.h p{color:var(--mu);margin:0 auto;max-width:28rem}.e{font-size:3rem;display:inline-block;animation:f 4s ease-in-out infinite}
+@keyframes f{50%{transform:translateY(-8px)}}
+h2{font-family:Georgia,serif;font-weight:400;font-size:1.6rem;border-bottom:1px solid var(--line);padding-bottom:.4rem;margin:2.5rem 0 1rem}
+.i{display:flex;gap:.6rem;align-items:baseline;padding:.45rem 0}.i span:first-child{white-space:nowrap}
+.i i{flex:1;border-bottom:1px dotted var(--mu);transform:translateY(-.3rem)}.i small{display:block;color:var(--mu);font-size:.85rem}.i .p{color:var(--ac);font-weight:600}
+footer{margin-top:3rem;padding:2rem 0;border-top:1px solid var(--line);color:var(--mu);text-align:center;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="w">
+<nav><b>Hearth &amp; Crumb</b><div><a href="#menu">Menu</a><a href="#visit">Visit</a></div></nav>
+<header class="h"><span class="e" aria-hidden="true">🥐</span><h1>Baked slowly,<br>every morning.</h1><p>A small neighbourhood bakery. Fresh bread, pastries and cakes, made in small batches from 6 am.</p></header>
+<main id="menu"><div id="m"></div></main>
+<footer id="visit"><p>Open daily, 7 am to 8 pm<br>Hazratganj, Lucknow<br>Orders: 00000 00000</p><small>Sample website for a portfolio project.</small></footer></div>
+<script>
+const M={'Breads':[['Sourdough loaf','Slow-fermented, crisp crust',180],['Whole wheat loaf','Soft, lightly sweet',120],['Garlic focaccia','Olive oil and herbs',150]],
+'Pastries':[['Butter croissant','Flaky and golden',90],['Almond danish','Almond cream filling',110],['Cinnamon roll','Warm, with glaze',100]],
+'Cakes':[['Chocolate cake slice','Dark, moist',140],['Red velvet slice','Cream cheese frosting',150],['Whole cake (500 g)','Order a day ahead',650]],
+'Drinks':[['Filter coffee','',80],['Masala chai','',50],['Cold coffee','',120]]};
+const root=document.getElementById('m');
+for(const k in M){const h=document.createElement('h2');h.textContent=k;root.appendChild(h);
+ M[k].forEach(([n,d,p])=>{const r=document.createElement('div');r.className='i';
+  const a=document.createElement('span');a.textContent=n;if(d){const s=document.createElement('small');s.textContent=d;a.appendChild(s)}
+  const l=document.createElement('i'),c=document.createElement('span');c.className='p';c.textContent='₹'+p;r.append(a,l,c);root.appendChild(r)})}
+</script></body></html>
